@@ -8,7 +8,7 @@ UDP consente una comunicazione rapida e senza ritardi;
 UDP non offre alcuna garanzia in merito alla sicurezza e alla genuinità dei dati;
 In java per creare una connessione UDP si usa la classe DatagramSocket: Le socket DATAGRAM permettono a due thread di scambiarsi messaggi senza stabilire una connessione tra i thread convolti. Questo meccanismo di comunicazione non è affidabile perchè possiamo avere possibili perdite di messaggi (per problemi di rete) e una consegna non ordinata dei pacchetti. In java dobbiamo creare un solo tipo di socket DATAGRAM sia per il Client sia per il Server.
 
-                                                        LATO SERVER
+                                                 LATO SERVER
 Con la riga di codice "DatagramSocket nomeSocket = new DatagramSocket(numeroPorta)" creiamo un socket in ascolto sulla porta indicata.
 
 Dobbiamo creare un datagram packet "DatagramPacket nomeDatagramPacket = new DatagramPacket(buffer, buffer.length)" che crea un pacchetto coi buffer che noi abbiamo precedentemente creato utilizzando il codice "byte[] buffer = new byte[1024]".
@@ -17,10 +17,12 @@ Dopo abbiamo bisogno di ricevere il pacchetto in arrivo dal client e lo facciamo
 
 I comandi nomeDatagrampacket.getAddress() e nomeDatagrampacket.getPort() ci permettono di risalire all'indirizzo IP e alla porta con i quali il pacchetto è stato inviato, quindi ci permettono di scoprire il mittente del messaggio in arrivo.
 
-                                                        LATO CLIENT
+                                                  LATO CLIENT
 Con la riga di codice "DatagramSocket nomeSocket = new DatagramSocket()" creiamo un socket per l'invio dei messaggi.
 
-Dobbiamo creare un datagram packet " DatagramPacket sendpack = new DatagramPacket(buffer, buffer.length, InetAddress.getLoopbackAddress() , 9999);" che crea il pacchetto da inviare col buffer che noi abbiamo precedentemente creato utilizzando il codice "byte[] buffer = new byte[1024]" e nel buffer insieriamo i dati da inviare con i comandi: - buffer1 = message.getBytes(); - buffer = username1.getBytes();
+Dobbiamo creare un datagram packet " DatagramPacket sendpack = new DatagramPacket(buffer, buffer.length, InetAddress.getLoopbackAddress() , 9999);" che crea il pacchetto da inviare col buffer che noi abbiamo precedentemente creato utilizzando il codice "byte[] buffer = new byte[1024]" e nel buffer insieriamo i dati da inviare con i comandi: 
+- buffer1 = message.getBytes(); 
+- buffer = username1.getBytes();
 
 Dopo abbiamo bisogno di inviare il pacchetto in arrivo dal client e lo facciamo tramite un client.send(nomeDatagramPacket).
 
