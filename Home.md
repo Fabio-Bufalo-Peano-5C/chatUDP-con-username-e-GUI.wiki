@@ -20,7 +20,7 @@ I comandi nomeDatagrampacket.getAddress() e nomeDatagrampacket.getPort() ci perm
                                                   LATO CLIENT
 Con la riga di codice "DatagramSocket nomeSocket = new DatagramSocket()" creiamo un socket per l'invio dei messaggi.
 
-Dobbiamo creare un datagram packet " DatagramPacket sendpack = new DatagramPacket(buffer, buffer.length, InetAddress.getLoopbackAddress() , 9999);" che crea il pacchetto da inviare col buffer che noi abbiamo precedentemente creato utilizzando il codice "byte[] buffer = new byte[1024]" e nel buffer insieriamo i dati da inviare con i comandi: 
+Dobbiamo creare un datagram packet " DatagramPacket sendpack = new DatagramPacket(buffer, buffer.length, InetAddress.getLoopbackAddress() , numeroPorta);" che crea il pacchetto da inviare col buffer che noi abbiamo precedentemente creato utilizzando il codice "byte[] buffer = new byte[1024]" e nel buffer insieriamo i dati da inviare con i comandi: 
 - buffer1 = message.getBytes(); 
 - buffer = username1.getBytes();
 
